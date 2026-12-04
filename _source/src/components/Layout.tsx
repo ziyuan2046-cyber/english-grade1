@@ -1,5 +1,6 @@
 import BookStatusNotice from './BookStatusNotice'
-import { ArrowLeft, BookA, BookText, Home, Headphones } from 'lucide-react'
+import BackLink from './BackLink'
+import { BookA, BookText, Home, Headphones } from 'lucide-react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useBook } from '../lib/books'
@@ -25,10 +26,12 @@ export default function Layout() {
     document.title = `外研英语 · ${book.label} | 单词 · 课文 · 视频`
   }, [pathname, book.id])
   const wide = pathname === '/' || pathname === '/wordbook'
+  const backLabel = pathname === '/resources' && book.partial ? '返回本册目录'
+    : pathname === '/resources' || pathname.startsWith('/book-section/') ? '返回课本目录' : '返回首页'
   return <div className={`mx-auto min-h-[100dvh] w-full ${wide ? 'max-w-[70rem]' : 'max-w-[46rem]'} ${track ? 'pb-[22rem]' : 'pb-28'}`}>
     {pathname !== '/' && <>
       <div className="study-topbar flex items-center justify-between gap-2">
-        <Link to={`/?book=${book.id}`} className="study-back"><ArrowLeft size={17} aria-hidden="true" /> 返回首页</Link>
+        <BackLink>{backLabel}</BackLink>
         <BookPicker compact />
       </div>
       <div className="px-4"><BookStatusNotice /></div>

@@ -257,7 +257,6 @@ body { background-color: #f7f7ff; background-image: radial-gradient(760px 420px 
 @media (max-width: 639px) {
   .study-home, .wordbook-view { padding-left: .85rem; padding-right: .85rem; }
   .kids-home-heading { gap: .65rem; padding-bottom: .9rem; }
-  .kids-home-title .book-switch-trigger { min-height: 42px; padding: .45rem .6rem; font-size: .75rem; }
   .home-section-title { font-size: 1.05rem; }
   .lesson-tile { border-radius: 16px; }
 }
@@ -318,19 +317,25 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
 
 /* Soft, rounded lesson surfaces inspired by the reference while retaining the page palette. */
 .study-topbar { padding-top: .75rem; }
-.study-back { min-height: 2.5rem; padding: .45rem .7rem; border: 1px solid #e5e2f2; border-radius: 999px; background: rgba(255,255,255,.72); color: #77758d; font-size: .8125rem; box-shadow: 0 4px 14px -12px rgba(56,49,107,.35); }
-.study-back:hover { color: #5146aa; background: #fff; border-color: #cfc9ef; }
+.study-back { display: inline-flex; flex: none; flex-wrap: nowrap; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid #e1ddf3; border-radius: 999px; background: #ffffffd9; color: #625b82; font-size: .8125rem; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 0 3px 8px -5px #35325238; transition: background-color .16s, border-color .16s, color .16s, transform .16s; }
+.study-back svg { flex: none; }
+.study-back:hover { color: #4f459f; background: #f0eeff; border-color: #cfc9ef; }
+.study-back:active { transform: translateY(1px); }
 .home-heading { gap: .85rem; padding-bottom: 1rem; }
-.home-heading > .home-return { justify-self: start; min-height: 2.25rem; padding: .35rem .65rem; background: rgba(255,255,255,.6); border-color: transparent; box-shadow: none; font-size: .75rem; }
-.home-heading > .home-return:hover { background: rgba(255,255,255,.9); }
-.kids-home-title { gap: .8rem; padding: 1.15rem; border: 1px solid rgba(255,255,255,.5); border-radius: 24px; background: linear-gradient(120deg,#655bea 0%,#7658ed 100%); box-shadow: 0 12px 28px -19px rgba(75,61,174,.7); color: #fff; overflow: hidden; }
+.home-heading-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .55rem .75rem; margin-inline-start: auto; }
+.home-heading-actions .home-return { border-color: #ffffff75; background: #3021773b; color: #fff; box-shadow: none; }
+.home-heading-actions .home-return:hover { background: #30217766; border-color: #ffffffbd; }
+.home-heading-actions .home-return:focus-visible { outline-color: #fff; outline-offset: 2px; }
+:is(.home-heading-actions, .study-topbar) .book-switch-label { display: grid; gap: .15rem; text-align: left; white-space: nowrap; }
+:is(.home-heading-actions, .study-topbar) .book-switch-caption { font-size: .6875rem; line-height: 1.15; }
+.kids-home-title { gap: .8rem 1rem; padding: 1.15rem; border: 1px solid rgba(255,255,255,.5); border-radius: 24px; background: linear-gradient(120deg,#655bea 0%,#7658ed 100%); box-shadow: 0 12px 28px -19px rgba(75,61,174,.7); color: #fff; overflow: hidden; }
 .kids-home-title .home-heading-copy { min-width: 0; }
 .kids-home-title .home-edition { color: rgba(255,255,255,.92); }
 .kids-home-title h1 { color: #fff; }
 .kids-home-title .home-course-meta { color: rgba(255,255,255,.86); }
-.kids-home-title > .book-switch-trigger { flex: 0 0 auto; min-width: 9.5rem; min-height: 3.5rem; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.78); border-radius: 15px; background: #fff; color: #4f459f; box-shadow: 0 5px 14px -9px rgba(31,22,105,.55); }
-.kids-home-title > .book-switch-trigger .book-switch-caption { color: #7269c0; }
-.kids-home-title > .book-switch-trigger:hover { background: #f5f3ff; transform: translateY(-1px); }
+.home-heading-actions > .book-switch-trigger { flex: 0 0 auto; min-width: 9.5rem; min-height: 3.5rem; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.78); border-radius: 15px; background: #fff; color: #4f459f; box-shadow: 0 5px 14px -9px rgba(31,22,105,.55); }
+.home-heading-actions > .book-switch-trigger .book-switch-caption { color: #7269c0; }
+.home-heading-actions > .book-switch-trigger:hover { background: #f5f3ff; transform: translateY(-1px); }
 .lesson-tile { border-radius: 20px; box-shadow: 0 5px 0 var(--tile-line), 0 12px 22px -18px rgba(55,46,124,.4); }
 .lesson-picture { border-radius: 14px; }
 .home-extra, .word-list li, .chapter-options button, .word-flashcard, .study-unit-heading { border-radius: 16px; box-shadow: 0 7px 18px -15px rgba(62,53,134,.4); }
@@ -347,14 +352,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
 .book-choice { border-radius: 13px; }
 @media (max-width: 639px) {
   .kids-home-title { align-items: stretch; padding: .9rem; border-radius: 20px; }
-  .kids-home-title > .book-switch-trigger { min-width: 8.5rem; min-height: 3.25rem; align-self: center; }
+  .home-heading-actions { flex-basis: 100%; justify-content: space-between; gap: .4rem; }
+  .home-heading-actions .home-return { margin-inline-start: auto; padding-inline: .55rem; }
+  .home-heading-actions > .book-switch-trigger { min-width: 8.5rem; min-height: 3.25rem; align-self: center; }
   .word-deck-landscape .word-card-actions { gap: .35rem; }
   .word-deck-landscape .word-card-actions button:not(:nth-child(2)) { min-height: 2.6rem; padding-inline: .55rem; font-size: .75rem; }
 }
 @media (min-width: 768px) {
   .study-home, .wordbook-view, .study-topbar { padding-inline: 2rem; }
   .kids-home-title { padding: 1.5rem 1.75rem; border-radius: 26px; }
-  .kids-home-title > .book-switch-trigger { min-width: 12rem; min-height: 4rem; }
+  .home-heading-actions > .book-switch-trigger { min-width: 12rem; min-height: 4rem; }
   .study-contents { gap: 1rem; }
   .lesson-tile { padding: 1.1rem; }
 }

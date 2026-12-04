@@ -1,7 +1,8 @@
-import { ArrowRight, BookOpen, CornerUpLeft, Headphones } from 'lucide-react'
+import { ArrowRight, BookOpen, Headphones } from 'lucide-react'
 import BookStatusNotice from '../components/BookStatusNotice'
 import BookLink from '../components/BookLink'
 import BookPicker from '../components/BookPicker'
+import BackLink from '../components/BackLink'
 import { BookPlaceholder, useBook } from '../lib/books'
 import { useCurriculum } from '../lib/useCurriculum'
 
@@ -11,14 +12,16 @@ export default function Home() {
 
   return <main className="study-home">
     <header className="home-heading">
-      <a href="https://ziyuan2046-cyber.github.io/learning-hub/" className="study-back home-return"><CornerUpLeft size={16} aria-hidden="true" /> 返回学习空间</a>
       <div className="kids-home-title">
         <div className="home-heading-copy">
           <span className="home-edition"><BookOpen size={16} aria-hidden="true" /> 外研社 · 新交际英语</span>
           <h1>外研英语</h1>
           {book.available && <p className="home-course-meta">{book.label} · {units.length} 个单元</p>}
         </div>
-        <BookPicker compact />
+        <div className="home-heading-actions">
+          <BookPicker compact />
+          <BackLink href="https://ziyuan2046-cyber.github.io/learning-hub/" className="home-return">返回学习空间</BackLink>
+        </div>
       </div>
     </header>
     <BookStatusNotice />

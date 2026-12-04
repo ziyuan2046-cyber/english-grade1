@@ -1,8 +1,8 @@
 import { useBookNavigate } from '../lib/books'
 import { useCurriculum } from '../lib/useCurriculum'
 import Link from '../components/BookLink'
+import BackLink from '../components/BackLink'
 import {
-  ArrowLeft,
   ChevronRight,
   FileText,
   Maximize,
@@ -154,9 +154,7 @@ export default function VideoPlayer() {
       <div className="px-6 pt-20 text-center">
         <div className="text-5xl">🎬</div>
         <p className="mt-3 text-lg font-bold text-ink/60">没有找到这个视频</p>
-        <Link to="/" className="mt-4 inline-block rounded-2xl bg-brand-500 px-6 py-3 text-lg font-bold text-white">
-          回到目录
-        </Link>
+        <BackLink className="mt-4">回到目录</BackLink>
       </div>
     )
   }

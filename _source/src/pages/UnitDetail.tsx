@@ -1,6 +1,7 @@
 import PendingLesson from '../components/PendingLesson'
 import { useCurriculum } from '../lib/useCurriculum'
 import Link from '../components/BookLink'
+import BackLink from '../components/BackLink'
 import OriginalAudioList from '../components/OriginalAudioList'
 import { motion } from 'framer-motion'
 import { ArrowRight, BookText, ChevronLeft, Pause, Play, Repeat, RotateCcw, Sparkles, Video, Volume2 } from 'lucide-react'
@@ -39,9 +40,7 @@ export default function UnitDetail() {
       <div className="px-6 pt-20 text-center">
         <div className="text-5xl">🤔</div>
         <p className="mt-3 font-bold text-ink/60">找不到这个单元</p>
-        <Link to="/" className="mt-4 inline-block rounded-2xl bg-brand-500 px-5 py-2.5 font-bold text-white">
-          回到目录
-        </Link>
+        <BackLink className="mt-4">回到目录</BackLink>
       </div>
     )
   }
