@@ -8,7 +8,7 @@ function reading(id: string, title: string, zh: string, emoji: string, original:
   const base = `./audio/dialogues/g1-up/${id}`
   const section: TextSection = {
     id, kind: 'read', title, subtitle: `${zh} · P${pages[0].page}–${pages.at(-1)!.page}`,
-    original: { label: '教材完整录音', src: original },
+    original: { label: '教材完整录音', src: `${base}/complete.mp3` },
     tracks: pages.map(({ page }) => ({ label: `第 ${page} 页`, src: `${base}/p${page}.mp3` })),
     english: pages.flatMap(({ cues }) => cues.map(([en]) => en)),
     chinese: pages.flatMap(({ cues }) => cues.map(([, zh]) => zh)),
