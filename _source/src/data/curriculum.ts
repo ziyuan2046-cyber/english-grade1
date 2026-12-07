@@ -18,9 +18,10 @@ export type TextSection = {
   title: string
   subtitle: string
   tracks: Track[]
+  original?: Track
   english: string[]
   chinese: string[]
-  lines: { en: string; zh: string; audio?: number }[]
+  lines: { en: string; zh: string; audio?: number; src?: string }[]
 }
 
 export type VideoItem = {

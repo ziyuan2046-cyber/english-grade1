@@ -37,12 +37,12 @@ export default function SpeakButton({ text, color = '#7164DD', tint, size = 'md'
       }}
       aria-label={label ?? `播放 ${text}`}
       aria-busy={loading || undefined}
-      className={`relative grid shrink-0 place-items-center rounded-full transition-transform duration-100 active:scale-90 ${box} ${className}`}
+      className={`relative grid shrink-0 place-items-center rounded-xl transition-transform duration-100 active:scale-90 ${box} ${className}`}
       style={{ background: tint ?? '#F0EFFF', color }}
     >
       {active && (
         <span
-          className="absolute inset-0 animate-ping rounded-full"
+          className="absolute inset-0 animate-ping rounded-xl"
           style={{ background: color, opacity: 0.22 }}
         />
       )}

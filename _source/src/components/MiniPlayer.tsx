@@ -15,11 +15,11 @@ export default function MiniPlayer() {
 
   return (
     <div className="fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom,0px))] z-40 px-3 pb-1">
-      <div className="mx-auto max-w-md rounded-3xl border border-white/70 bg-white/95 p-3 shadow-pop backdrop-blur">
+      <div className="card mx-auto max-w-lg p-3">
         <div className="flex items-center gap-3">
           <button
             onClick={toggle}
-            className="btn-3d grid h-14 w-14 shrink-0 place-items-center bg-brand-500 text-white shadow-key"
+            className="study-action min-w-12 justify-center"
             aria-label={playing ? '暂停' : '播放'}
           >
             {playing ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}

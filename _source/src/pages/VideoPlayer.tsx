@@ -2,6 +2,7 @@ import { useBookNavigate } from '../lib/books'
 import { useCurriculum } from '../lib/useCurriculum'
 import Link from '../components/BookLink'
 import BackLink from '../components/BackLink'
+import StudyHeading from '../components/StudyHeading'
 import {
   ChevronRight,
   FileText,
@@ -166,8 +167,9 @@ export default function VideoPlayer() {
   }
 
   return (
-    <div className="pb-6">
-      <div className="px-3">
+    <div className="course-page">
+      <StudyHeading icon={unit.emoji} title={video.title} detail={`${unit.code} · ${video.subtitle}`} />
+      <div className="min-w-0">
         {/* ===== 播放器（可全屏） ===== */}
         <div
           ref={shellRef}
@@ -297,8 +299,7 @@ export default function VideoPlayer() {
         {/* 播放控制 */}
         <button
           onClick={toggleFullscreen}
-          className="btn-3d mt-3 flex w-full items-center justify-center gap-2 py-4 text-base text-white shadow-key"
-          style={{ background: unit.color }}
+          className="study-action mt-3 w-full"
         >
           <Maximize size={20} /> {fullscreen ? '退出全屏' : '全屏 / 最大化播放'}
         </button>
@@ -306,20 +307,14 @@ export default function VideoPlayer() {
         <div className="mt-2.5 grid grid-cols-3 gap-2">
           <button
             onClick={() => setRepeat((v) => !v)}
-            className={`flex flex-col items-center gap-1 rounded-2xl py-3 text-xs font-extrabold transition-colors ${
-              repeat ? 'text-white' : 'bg-white text-ink/55 shadow-soft'
-            }`}
-            style={repeat ? { background: unit.color } : undefined}
+            className="study-tab flex-col" aria-pressed={repeat}
           >
             <Repeat size={20} />
             重复播放
           </button>
           <button
             onClick={() => setAutoNext((v) => !v)}
-            className={`flex flex-col items-center gap-1 rounded-2xl py-3 text-xs font-extrabold transition-colors ${
-              autoNext ? 'text-white' : 'bg-white text-ink/55 shadow-soft'
-            }`}
-            style={autoNext ? { background: unit.color } : undefined}
+            className="study-tab flex-col" aria-pressed={autoNext}
           >
             <SkipForward size={20} />
             自动连播
@@ -332,7 +327,7 @@ export default function VideoPlayer() {
                 el.play().catch(() => {})
               }
             }}
-            className="flex flex-col items-center gap-1 rounded-2xl bg-white py-3 text-xs font-extrabold text-ink/55 shadow-soft"
+            className="study-tab flex-col"
           >
             <Play size={20} />
             重新播放
@@ -340,27 +335,17 @@ export default function VideoPlayer() {
         </div>
 
         {/* 标题 */}
-        <div className="mt-4 px-1">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl" style={{ background: unit.tint }}>
-              {unit.emoji}
-            </span>
-            <div className="min-w-0">
-              <h1 className="font-display text-[25px] font-extrabold leading-tight">{video.title}</h1>
-              <p className="text-sm font-bold text-ink/45">{video.subtitle}</p>
-            </div>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="mt-4">
+          <div className="grid grid-cols-2 gap-2">
             <Link
               to={`/unit/${unit.id}?tab=videos`}
-              className="card flex items-center justify-center gap-2 p-3.5 text-base font-extrabold active:scale-[.98]"
+              className="study-secondary justify-center"
             >
               <Video size={19} /> 全部视频
             </Link>
             <Link
               to={`/read/${unit.id}/${unit.texts[0].id}`}
-              className="card flex items-center justify-center gap-2 p-3.5 text-base font-extrabold active:scale-[.98]"
+              className="study-secondary justify-center"
             >
               <FileText size={19} /> 读课文
             </Link>
@@ -369,16 +354,15 @@ export default function VideoPlayer() {
           {nextVideo ? (
             <Link
               to={`/watch/${unit.id}/${nextVideo.id}`}
-              className="mt-3 flex items-center gap-3 rounded-[24px] p-3 text-white shadow-pop active:scale-[.99]"
-              style={{ background: `linear-gradient(135deg, ${unit.color}, #171A2B)` }}
+              className="home-extra mt-3"
             >
               <img src={nextVideo.poster} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold text-white/70">下一个视频</span>
+                <span className="block text-xs font-bold text-ink/65">下一个视频</span>
                 <span className="block font-display text-lg font-extrabold leading-tight">{nextVideo.title}</span>
-                <span className="block text-xs font-bold text-white/70">第 {nextVideo.page} 页</span>
+                <span className="block text-xs font-bold text-ink/65">第 {nextVideo.page} 页</span>
               </span>
-              <ChevronRight size={22} className="shrink-0 text-white/80" />
+              <ChevronRight size={22} className="shrink-0 text-brand-600" />
             </Link>
           ) : (
             <div className="card mt-3 p-4 text-center text-sm font-bold text-ink/45">这是本单元最后一个视频 🎉</div>

@@ -48,7 +48,7 @@ export default function Home() {
         {sections.map(item => <li key={item.id}>
           <BookLink to={`/book-section/${item.id}`} className="home-extra" data-contents-title={item.title}>
             <span className="home-extra-icon" aria-hidden="true">{item.emoji}</span>
-            <span className="home-extra-text"><strong>{item.title}</strong><small>{item.zh} · {item.available ? '配套音频' : '待补充'}</small></span>
+            <span className="home-extra-text"><strong>{item.title}</strong><small>{item.zh} · {book.id === 'g1-up' && item.id === 'beijing' ? '课文与原声' : item.available ? '配套音频' : '待补充'}</small></span>
             <ArrowRight size={18} aria-hidden="true" />
           </BookLink>
         </li>)}

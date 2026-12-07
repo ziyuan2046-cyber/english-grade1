@@ -1,5 +1,5 @@
 {
-  "version": "20261204-topbar-v1",
+  "version": "20261207-readings-v1",
   "course": "外研英语",
   "grades": 6,
   "books": 12,
@@ -22,7 +22,7 @@
     "This is Beijing!",
     "Appendices"
   ],
-  "note": "统一各页顶部返回按钮，首页返回学习空间移入紫色横幅右侧。",
+  "note": "补充一年级上册附加课文和趣味阅读的中英文与原声音频，统一页面样式及课文选项卡。",
   "partialReferenceBooks": [
     "g1-down",
     "g2-up",

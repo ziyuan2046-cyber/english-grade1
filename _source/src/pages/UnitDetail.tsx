@@ -2,6 +2,7 @@ import PendingLesson from '../components/PendingLesson'
 import { useCurriculum } from '../lib/useCurriculum'
 import Link from '../components/BookLink'
 import BackLink from '../components/BackLink'
+import StudyHeading from '../components/StudyHeading'
 import OriginalAudioList from '../components/OriginalAudioList'
 import { motion } from 'framer-motion'
 import { ArrowRight, BookText, ChevronLeft, Pause, Play, Repeat, RotateCcw, Sparkles, Video, Volume2 } from 'lucide-react'
@@ -46,46 +47,15 @@ export default function UnitDetail() {
   }
 
   return (
-    <div className="pb-4">
-      {/* 头部 */}
-      <header className="study-unit-heading" style={{ background: unit.tint }}>
-        <span className="home-extra-icon" aria-hidden="true">{unit.emoji}</span>
-        <div className="min-w-0 break-words">
-          <div className="text-xs font-bold text-ink/65">{unit.code}</div>
-          <h1 className="font-display text-[28px] font-extrabold leading-tight">{unit.title}</h1>
-          <p className="text-sm font-bold text-ink/75">{unit.titleZh}</p>
-        </div>
-      </header>
-
-      {/* 标签 */}
-      <div className="sticky top-0 z-30 px-4">
-        <div className="flex gap-1 rounded-2xl border border-white/70 bg-white/90 p-1 shadow-soft backdrop-blur">
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={tab === id}
-              onClick={() => setParams(previous => { const next = new URLSearchParams(previous); if (id === 'words') next.delete('tab'); else next.set('tab', id); return next }, { replace: true })}
-              className={`relative flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-extrabold transition-colors ${
-                tab === id ? 'text-white' : 'text-ink/45'
-              }`}
-            >
-              {tab === id && (
-                <motion.span
-                  layoutId="tabpill"
-                  className="absolute inset-0 rounded-xl bg-brand-600"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                />
-              )}
-              <span className="relative inline-flex items-center gap-1.5">
-                <Icon size={15} /> {label}
-              </span>
-            </button>
-          ))}
-        </div>
+    <div className="course-page">
+      <StudyHeading icon={unit.emoji} title={unit.title} detail={`${unit.code} · ${unit.titleZh}`} />
+      <div className="card study-tab-row study-unit-tabs" role="group" aria-label="选择学习栏目">
+        {TABS.map(({ id, label, icon: Icon }) => <button key={id} type="button" className="study-tab" aria-pressed={tab === id}
+          onClick={() => setParams(previous => { const next = new URLSearchParams(previous); if (id === 'words') next.delete('tab'); else next.set('tab', id); return next }, { replace: true })}>
+          <Icon size={18} aria-hidden="true" />{label}
+        </button>)}
       </div>
-
-      <main className="px-4 pt-5">
+      <main className="min-w-0">
         {tab === 'words' && <WordsTab key={unit.id} unit={unit} play={play} currentSrc={track?.src} />}
         {tab === 'texts' && <TextsTab key={unit.id} unit={unit} />}
         {tab === 'videos' && <VideosTab key={unit.id} unit={unit} />}
@@ -282,10 +252,7 @@ function TextsTab({ unit }: { unit: Unit }) {
           </div>
           <button
             onClick={toggleRepeat}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3.5 py-2.5 text-sm font-extrabold transition-colors ${
-              repeat ? 'text-white' : 'text-ink/55'
-            }`}
-            style={{ background: repeat ? unit.color : unit.tint }}
+            className="study-tab shrink-0" aria-pressed={repeat}
           >
             <Repeat size={16} /> 重复
           </button>
@@ -300,8 +267,7 @@ function TextsTab({ unit }: { unit: Unit }) {
               queue: unit.texts.flatMap((t) => t.tracks.map((k) => ({ src: k.src, title: `${t.title} · ${k.label}` }))),
             })
           }
-          className="btn-3d mt-3 w-full py-3.5 text-base text-white shadow-key"
-          style={{ background: unit.color }}
+          className="study-action mt-3 w-full"
         >
           ▶ 全部播放（{total} 段）
         </button>
@@ -330,7 +296,7 @@ function TextsTab({ unit }: { unit: Unit }) {
                 {t.english[0]}
               </p>
             </Link>
-            <div className="flex gap-2 border-t border-ink/5 p-3">
+            <div className="study-tab-row border-t border-ink/5 p-3">
               {t.tracks.map((k) => {
                 const active = track?.src === k.src
                 return (
@@ -339,10 +305,8 @@ function TextsTab({ unit }: { unit: Unit }) {
                     onClick={() =>
                       play({ src: k.src, title: `${t.title} · ${k.label}`, subtitle: `${unit.code} 课文音频`, accent: unit.color })
                     }
-                    className={`flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-extrabold ${
-                      active ? 'text-white' : 'text-ink/70'
-                    }`}
-                    style={{ background: active ? unit.color : unit.tint }}
+                    className="study-secondary"
+                    data-playing={active && playing || undefined}
                   >
                     {active && playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
                     {k.label}

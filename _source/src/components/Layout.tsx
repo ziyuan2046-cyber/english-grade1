@@ -18,23 +18,26 @@ export default function Layout() {
   const { book } = useBook()
   const { track } = usePlayer()
   const { pathname } = useLocation()
-  const activePath = pathname.startsWith('/read/') ? '/texts'
+  const isUnitReading = pathname.startsWith('/read/')
+  const reading = isUnitReading || (book.id === 'g1-up' && /^\/book-section\/(beijing|bear-picks-apples)$/.test(pathname))
+  const activePath = reading ? '/texts'
     : pathname.startsWith('/book-section/') || pathname === '/resources' ? '/extras'
     : /^\/(unit|learn|watch)\//.test(pathname) ? '/' : pathname
   useEffect(() => {
     window.scrollTo({ top: 0 })
     document.title = `外研英语 · ${book.label} | 单词 · 课文 · 视频`
   }, [pathname, book.id])
-  const wide = pathname === '/' || pathname === '/wordbook'
-  const backLabel = pathname === '/resources' && book.partial ? '返回本册目录'
+  const wide = pathname === '/' || pathname === '/wordbook' || pathname === '/texts'
+  const backTo = isUnitReading ? `/texts?unit=${pathname.split('/')[2]}&lesson=${pathname.split('/')[3]}` : reading ? '/texts' : '/'
+  const backLabel = reading ? '返回课文目录' : pathname === '/resources' && book.partial ? '返回本册目录'
     : pathname === '/resources' || pathname.startsWith('/book-section/') ? '返回课本目录' : '返回首页'
-  return <div className={`mx-auto min-h-[100dvh] w-full ${wide ? 'max-w-[70rem]' : 'max-w-[46rem]'} ${track ? 'pb-[22rem]' : 'pb-28'}`}>
+  return <div className={`mx-auto min-h-[100dvh] w-full ${wide ? 'max-w-[70rem]' : 'max-w-[54rem]'} ${track ? 'pb-[22rem]' : 'pb-28'}`}>
     {pathname !== '/' && <>
       <div className="study-topbar flex items-center justify-between gap-2">
-        <BackLink>{backLabel}</BackLink>
+        <BackLink to={backTo}>{backLabel}</BackLink>
         <BookPicker compact />
       </div>
-      <div className="px-4"><BookStatusNotice /></div>
+      <div className="study-status"><BookStatusNotice /></div>
     </>}
     <div key={book.id} className={pathname === '/' ? undefined : 'study-page'} data-book-content={book.id}><Outlet /></div>
     <MiniPlayer />

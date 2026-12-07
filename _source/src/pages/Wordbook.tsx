@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookA, Layers, List, Maximize2, Minimize2, RotateCcw, Search, X } from 'lucide-react'
 import SpeakButton from '../components/SpeakButton'
+import StudyHeading from '../components/StudyHeading'
 import WordAvatar from '../components/WordAvatar'
 import { BookPlaceholder, useBook } from '../lib/books'
 import { useCurriculum } from '../lib/useCurriculum'
@@ -108,12 +109,9 @@ export default function Wordbook() {
   }
 
   return <main className="wordbook-view">
-    <header className="study-heading">
-      <h1><BookA size={25} aria-hidden="true" />单词本</h1>
-      {total > 0 && <span>{partial ? '参考词汇' : '全册词汇'} · {total} 词</span>}
-    </header>
+    <StudyHeading icon={BookA} title="单词本" detail={total > 0 ? `${book.label} · ${partial ? '参考词汇' : '全册词汇'} · ${total} 词` : book.label} />
     {!book.available ? <BookPlaceholder section="单词" /> : <div className="wordbook-layout">
-      <nav className="chapter-nav" aria-label="词汇目录">
+      <nav className="card chapter-nav study-picker-panel" aria-label="词汇目录">
         <h2>词汇目录</h2>
         <div className="chapter-options">
           <button type="button" aria-pressed={chapter === 'all'} onClick={() => { setChapter('all'); reset() }}>
