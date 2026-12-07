@@ -1,14 +1,15 @@
 'use strict';
 const repoPath = new URL(self.registration.scope).pathname;
-const REV = '20261207-readings-v1';
+const REV = '20261207-readings-v2';
 const CACHE = 'study-english-' + REV;
 const prefixes = ["study-english-", "english-mobile-"];
-const legacy = () => caches.keys().then(keys => keys.reverse().filter(key => key !== CACHE && prefixes.some(prefix => key.startsWith(prefix)) && !key.startsWith('study-english-pronunciations')));
+const legacy = () => caches.keys().then(keys => keys.reverse().filter(key => key !== CACHE && prefixes.some(prefix => key.startsWith(prefix)) && !key.startsWith('study-english-pronunciations') && key !== 'study-english-readings-v1'));
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 const PRONUNCIATIONS='study-english-pronunciations-v1', MAX_PRONUNCIATIONS=120, pendingAudio=new Map();
-async function loadPronunciation(url) {
- const cache=await caches.open(PRONUNCIATIONS).catch(()=>null);
+const READINGS = 'study-english-readings-v1';
+async function loadAudio(url, cacheName, maxEntries) {
+ const cache=await caches.open(cacheName).catch(()=>null);
  const cached=await cache?.match(url).catch(()=>null);
  if(cached)return cached;
  if(!pendingAudio.has(url)){
@@ -20,7 +21,7 @@ async function loadPronunciation(url) {
     try{
      await cache.put(url,response.clone());
      const keys=await cache.keys();
-     await Promise.all(keys.slice(0,Math.max(0,keys.length-MAX_PRONUNCIATIONS)).map(key=>cache.delete(key)));
+     await Promise.all(keys.slice(0,Math.max(0,keys.length-maxEntries)).map(key=>cache.delete(key)));
     }catch{/* a storage failure must not block playback */}
     return response;
    }finally{clearTimeout(timer);}
@@ -29,8 +30,8 @@ async function loadPronunciation(url) {
  }
  return (await pendingAudio.get(url)).clone();
 }
-async function pronunciation(request){
- const response=await loadPronunciation(request.url), range=request.headers.get('range');
+async function audioResponse(request, cacheName, maxEntries){
+ const response=await loadAudio(request.url, cacheName, maxEntries), range=request.headers.get('range');
  if(!range||response.status!==200)return response;
  const match=/^bytes=(\d*)-(\d*)$/i.exec(range);
  if(!match||(!match[1]&&!match[2]))return response;
@@ -63,7 +64,15 @@ function offline(nav) {
 self.addEventListener('fetch', event => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(repoPath)) return;
-  if(url.pathname.startsWith(repoPath+'audio/tts/')&&url.pathname.endsWith('.mp3')){event.respondWith(pronunciation(req).catch(()=>new Response(null,{status:503})));return;}
+  const media = url.pathname.slice(repoPath.length);
+  if (media.endsWith('.mp3')) {
+    const cacheName = media.startsWith('audio/tts/') ? PRONUNCIATIONS
+      : media.startsWith('audio/dialogues/g1-up/') || media === 'audio/text/this-is-beijing.mp3' || media === 'audio/original/g1-up/reading/bear-picks-apples.mp3' ? READINGS : null;
+    if (cacheName) {
+      event.respondWith(audioResponse(req, cacheName, cacheName === READINGS ? 60 : MAX_PRONUNCIATIONS).catch(() => fetch(req).catch(() => new Response(null, { status:503 }))));
+      return;
+    }
+  }
   if (req.headers.has('range') || /\.(mp3|mp4|m4a|ogg|wav|aac|m3u8|ts|m4s|vtt)(\?.*)?$/i.test(url.pathname)) return;
   
   // The diagnostics request must see the server, not an offline copy.
