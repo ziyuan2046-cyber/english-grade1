@@ -28,7 +28,7 @@ export default function Layout() {
     window.scrollTo({ top: 0 })
     document.title = `外研英语 · ${book.label} | 单词 · 课文 · 视频`
   }, [pathname, book.id])
-  const wide = pathname === '/' || pathname === '/wordbook' || pathname === '/texts'
+  const wide = pathname === '/' || pathname === '/wordbook' || pathname === '/texts' || pathname === '/review'
   const backTo = isUnitReading ? `/texts?unit=${pathname.split('/')[2]}&lesson=${pathname.split('/')[3]}` : reading ? '/texts' : '/'
   const backLabel = reading ? '返回课文目录' : pathname === '/resources' && book.partial ? '返回本册目录'
     : pathname === '/resources' || pathname.startsWith('/book-section/') ? '返回课本目录' : '返回首页'

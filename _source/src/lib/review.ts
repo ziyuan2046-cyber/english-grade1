@@ -6,6 +6,7 @@ export type ReviewEntry = {
   en: string
   zh: string
   ipa?: string
+  emoji?: string
   src?: string
 }
 export type SavedReview = ReviewEntry & { id: string }
@@ -33,6 +34,7 @@ function readStorage(): ReviewState {
         const item = entry as Partial<SavedReview>
         return (item.kind === 'word' || item.kind === 'sentence') && typeof item.en === 'string' && !!item.en.trim()
           && typeof item.zh === 'string' && (item.ipa === undefined || typeof item.ipa === 'string')
+          && (item.emoji === undefined || typeof item.emoji === 'string')
           && (item.src === undefined || (typeof item.src === 'string' && item.src.startsWith('./audio/')))
       }).map((entry: ReviewEntry) => ({ ...entry, id: reviewId(entry) }))
       books[key] = {

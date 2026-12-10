@@ -130,7 +130,7 @@ function WordsTab({
               </div>
               <div className="review-inline-actions">
                 <SpeakButton text={w.en} color={unit.color} tint={unit.tint} />
-                <ReviewMark entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa }} />
+                <ReviewMark entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa, emoji: w.emoji }} />
               </div>
             </motion.div>
           ))}
@@ -170,7 +170,7 @@ function Flashcards({ unit }: { unit: Unit }) {
             className="relative h-full w-full overflow-hidden rounded-[32px] border border-white/70 shadow-soft"
             style={{ background: '#ffffff' }}
           >
-            <ReviewMark className="unit-flashcard-mark" entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa }} />
+            <ReviewMark className="unit-flashcard-mark" entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa, emoji: w.emoji }} />
             {/* 点上半部分翻面 */}
             <button
               onClick={() => setFlipped((v) => !v)}
