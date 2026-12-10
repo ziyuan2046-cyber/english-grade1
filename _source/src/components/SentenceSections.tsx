@@ -1,5 +1,6 @@
 import { Pause, Play, Volume2 } from 'lucide-react'
 import SpeakButton from './SpeakButton'
+import ReviewMark from './ReviewMark'
 import type { Unit, TextSection } from '../data/curriculum'
 import { usePlayer } from '../lib/player'
 
@@ -20,7 +21,10 @@ export default function SentenceSections({ unit, section, showZh }: { unit?: Uni
         return <li key={line.index} className={`passage-line${lineActive ? ' is-playing' : ''}`}>
           <span className="passage-number" aria-hidden="true">{line.index + 1}</span>
           <div className="passage-copy"><p lang="en">{line.en}</p>{showZh && <p>{line.zh}</p>}</div>
+          <div className="review-inline-actions">
           {line.src ? <button type="button" className="study-audio-icon" data-line-audio aria-label={`${lineActive ? '暂停' : '播放'} ${line.en}`} onClick={() => play({ src: line.src!, title: line.en, subtitle: `${section.title} · 教材原声` })}>{lineActive ? <Pause size={19} /> : <Volume2 size={19} />}</button> : <SpeakButton text={line.en} />}
+          <ReviewMark entry={{ kind: 'sentence', en: line.en, zh: line.zh, src: line.src }} />
+          </div>
         </li>
       })}</ol> : <p className="p-4 text-sm text-ink/65">本段配套音频已保留，暂无核对后的逐句文字。</p>}
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookA, Layers, List, Maximize2, Minimize2, RotateCcw, Search, X } from 'lucide-react'
 import SpeakButton from '../components/SpeakButton'
+import ReviewMark from '../components/ReviewMark'
 import StudyHeading from '../components/StudyHeading'
 import WordAvatar from '../components/WordAvatar'
 import { BookPlaceholder, useBook } from '../lib/books'
@@ -85,6 +86,7 @@ export default function Wordbook() {
       <div className="word-progress">
         <span>{entry.group.title}</span>
         <span className="word-deck-tools"><span aria-live="polite">{index + 1} / {entries.length}</span>
+          <ReviewMark entry={{ kind: 'word', en: entry.word.en, zh: entry.word.zh, ipa: entry.word.ipa }} />
           {full ? <button type="button" aria-label="退出全屏" title="退出全屏" className="word-icon-button" onClick={closeExpanded}><Minimize2 size={20} /></button>
             : <button type="button" ref={expandButton} aria-haspopup="dialog" aria-label="全屏单词卡片" title="横屏放大" className="word-icon-button" onClick={openExpanded}><Maximize2 size={20} /></button>}
         </span>
@@ -149,7 +151,10 @@ export default function Wordbook() {
                 <WordAvatar emoji={word.emoji} text={word.en} color={group.color} size={44} />
                 <span className="word-list-copy"><strong>{word.en}</strong>{(word.ipa || word.form) && <span className="word-list-ipa">{[word.ipa, word.form].filter(Boolean).join(' · ')}</span>}<span className="word-list-meaning">{word.zh}</span></span>
               </button>
-              <SpeakButton text={word.en} color={group.color} tint={group.tint} />
+              <div className="review-inline-actions">
+                <SpeakButton text={word.en} color={group.color} tint={group.tint} />
+                <ReviewMark entry={{ kind: 'word', en: word.en, zh: word.zh, ipa: word.ipa }} />
+              </div>
             </li>)}</ul>
           </section>)}</div>}
       </section>

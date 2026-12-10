@@ -1,5 +1,5 @@
 {
-  "version": "20261207-readings-v3",
+  "version": "20261210-review-v1",
   "course": "外研英语",
   "grades": 6,
   "books": 12,
@@ -22,7 +22,7 @@
     "This is Beijing!",
     "Appendices"
   ],
-  "note": "补充一年级上册附加课文和趣味阅读的中英文与原声音频，统一页面样式及课文选项卡。",
+  "note": "底部新增复练，支持错词、错句标记、反复自测及按册统计。",
   "partialReferenceBooks": [
     "g1-down",
     "g2-up",

@@ -1,6 +1,6 @@
 import BookStatusNotice from './BookStatusNotice'
 import BackLink from './BackLink'
-import { BookA, BookText, Home, Headphones } from 'lucide-react'
+import { BookA, BookText, Home, Headphones, ListChecks } from 'lucide-react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { useBook } from '../lib/books'
@@ -13,6 +13,7 @@ const NAV = [
   { to: '/texts', label: '课文', icon: BookText },
   { to: '/wordbook', label: '单词本', icon: BookA },
   { to: '/extras', label: '跟读', icon: Headphones },
+  { to: '/review', label: '复练', icon: ListChecks },
 ]
 export default function Layout() {
   const { book } = useBook()

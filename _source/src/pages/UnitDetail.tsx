@@ -12,6 +12,7 @@ import WordAvatar from '../components/WordAvatar'
 import { type Unit } from '../data/curriculum'
 import { usePlayer } from '../lib/player'
 import SpeakButton from '../components/SpeakButton'
+import ReviewMark from '../components/ReviewMark'
 import { speak } from '../lib/speak'
 
 type Tab = 'words' | 'texts' | 'videos'
@@ -127,7 +128,10 @@ function WordsTab({
                 </div>
                 <div className="mt-0.5 text-[15px] font-bold text-ink/55">{w.zh}</div>
               </div>
-              <SpeakButton text={w.en} color={unit.color} tint={unit.tint} size="lg" />
+              <div className="review-inline-actions">
+                <SpeakButton text={w.en} color={unit.color} tint={unit.tint} />
+                <ReviewMark entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa }} />
+              </div>
             </motion.div>
           ))}
         </div>
@@ -166,6 +170,7 @@ function Flashcards({ unit }: { unit: Unit }) {
             className="relative h-full w-full overflow-hidden rounded-[32px] border border-white/70 shadow-soft"
             style={{ background: '#ffffff' }}
           >
+            <ReviewMark className="unit-flashcard-mark" entry={{ kind: 'word', en: w.en, zh: w.zh, ipa: w.ipa }} />
             {/* 点上半部分翻面 */}
             <button
               onClick={() => setFlipped((v) => !v)}
