@@ -44,6 +44,8 @@ function ReviewPractice({ entries, bookId, label, selectedId, onSelect }: {
     move(1)
     recordReview(bookId, current.id, mastered)
   }
+  const previous = <button type="button" className="review-step-button" aria-label="上一条" title="上一条" disabled={entries.length < 2} onClick={() => move(-1)}><ArrowLeft size={19} aria-hidden="true" /><span>上一条</span></button>
+  const next = <button type="button" className="review-step-button" aria-label="下一条" title="下一条" disabled={entries.length < 2} onClick={() => move(1)}><span>下一条</span><ArrowRight size={19} aria-hidden="true" /></button>
   const deck = (full: boolean) => <section
     className={`word-deck review-deck${full ? ' word-deck-landscape' : ''}${sentence ? ' review-sentence-deck' : ''}`}
     aria-label={`${label}练习`} onKeyDown={event => {
@@ -63,12 +65,11 @@ function ReviewPractice({ entries, bookId, label, selectedId, onSelect }: {
     </div>
     <StudyCardFace en={current.en} zh={current.zh} pronunciation={current.ipa} picture={sentence ? picture : wordPicture(current.en, current.emoji) || current.emoji || picture}
       flipped={revealed} full={full} onFlip={() => setRevealedId(revealed ? null : current.id)} onStep={move} />
-    <div className="review-deck-controls">
-      <div className="word-card-actions">
-        <button type="button" aria-label="上一条" disabled={entries.length < 2} onClick={() => move(-1)}><ArrowLeft size={19} aria-hidden="true" />上一条</button>
-        <ReviewAudio entry={current} large />
-        <button type="button" aria-label="下一条" disabled={entries.length < 2} onClick={() => move(1)}>下一条<ArrowRight size={19} aria-hidden="true" /></button>
-      </div>
+    <div className={full ? 'review-deck-controls review-deck-controls-full' : 'review-deck-controls'}>
+      {full ? <>
+        <div className="word-card-actions review-step-actions" role="group" aria-label="切换复练内容">{previous}{next}</div>
+        <div className="review-center-play"><ReviewAudio entry={current} large /></div>
+      </> : <div className="word-card-actions">{previous}<ReviewAudio entry={current} large />{next}</div>}
       <div className="review-grade-actions">
         <button type="button" className="study-secondary" onClick={() => finish(false)}><RotateCcw size={17} aria-hidden="true" />还要练</button>
         <button type="button" className="study-action" onClick={() => finish(true)}><Check size={18} aria-hidden="true" />已掌握</button>

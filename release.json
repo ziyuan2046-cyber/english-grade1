@@ -1,5 +1,5 @@
 {
-  "version": "20261210-review-v3",
+  "version": "20261211-review-v1",
   "course": "外研英语",
   "grades": 6,
   "books": 12,
@@ -22,7 +22,7 @@
     "This is Beijing!",
     "Appendices"
   ],
-  "note": "复练卡片和列表显示、错词错句横屏全屏练习、单词与错句书签并排。",
+  "note": "全屏复练时，上一条和下一条并排靠左，播放按钮居中。",
   "partialReferenceBooks": [
     "g1-down",
     "g2-up",

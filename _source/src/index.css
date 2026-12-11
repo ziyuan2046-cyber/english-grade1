@@ -153,7 +153,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247e
 .study-word-translation { font-size: 2.25rem; line-height: 1.2; }
 .word-pronunciation { min-height: 1.375rem; margin-top: .875rem; color: #606672; overflow-wrap: anywhere; font-size: 1rem; }
 .word-card-actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .875rem; }
-.word-card-actions button:not(:nth-child(2)), .word-empty button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 2.75rem; border-radius: .625rem; padding: .5rem .75rem; background: #fff; border: 1px solid #e2e5e8; font-size: .8125rem; font-weight: 750; }
+.word-card-actions button:not(:nth-child(2)), .review-step-actions .review-step-button, .word-empty button { display: inline-flex; align-items: center; justify-content: center; gap: .375rem; min-height: 2.75rem; border-radius: .625rem; padding: .5rem .75rem; background: #fff; border: 1px solid #e2e5e8; font-size: .8125rem; font-weight: 750; }
 .word-card-actions button:disabled { opacity: .45; }
 .word-card-actions button:not(:disabled):hover { filter: brightness(.97); }
 .word-list h2 { margin: 1rem 0 .5rem; font-size: 1rem; font-weight: 800; }
@@ -346,7 +346,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
 .word-deck-landscape .study-word { font-size: clamp(3rem, 7vh, 5.5rem); }
 .word-deck-landscape .study-word-translation { font-size: clamp(2.4rem, 5.5vh, 4.25rem); }
 .word-deck-landscape .word-pronunciation { font-size: 1.2rem; }
-.word-card-actions button:not(:nth-child(2)) { border-color: #dedaf3; box-shadow: 0 4px 12px -10px rgba(64,55,130,.4); }
+.word-card-actions button:not(:nth-child(2)), .word-card-actions .review-step-button { border-color: #dedaf3; box-shadow: 0 4px 12px -10px rgba(64,55,130,.4); }
 .word-icon-button { border-color: #dedaf3; border-radius: 12px; box-shadow: 0 4px 12px -10px rgba(64,55,130,.38); }
 .book-switch-trigger:not(.kids-home-title .book-switch-trigger) { border-radius: 12px; }
 .book-choice { border-radius: 13px; }
@@ -356,7 +356,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: var(
   .home-heading-actions .home-return { margin-inline-start: auto; padding-inline: .55rem; }
   .home-heading-actions > .book-switch-trigger { min-width: 8.5rem; min-height: 3.25rem; align-self: center; }
   .word-deck-landscape .word-card-actions { gap: .35rem; }
-  .word-deck-landscape .word-card-actions button:not(:nth-child(2)) { min-height: 2.6rem; padding-inline: .55rem; font-size: .75rem; }
+  .word-deck-landscape .word-card-actions button:not(:nth-child(2)), .word-deck-landscape .review-step-actions .review-step-button { min-height: 2.6rem; padding-inline: .55rem; font-size: .75rem; }
 }
 @media (min-width: 768px) {
   .study-home, .wordbook-view, .study-topbar { padding-inline: 2rem; }
@@ -493,8 +493,6 @@ button.study-audio-icon:hover { background: #e0d8ff; }
 .review-grade-actions button { justify-content: center; flex: 1 1 0; }
 .review-sentence-deck .study-word { font-size: clamp(1.45rem, 5vw, 2.6rem); line-height: 1.25; }
 .review-card-audio { width: 3.5rem; height: 3.5rem; }
-.review-deck.word-deck-landscape .review-deck-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .5rem; }
-.review-deck.word-deck-landscape .word-card-actions { margin: 0; }
 .review-deck.word-deck-landscape .review-grade-actions { justify-content: end; }
 .review-deck.word-deck-landscape .review-grade-actions button { flex: none; white-space: nowrap; }
 .review-deck.word-deck-landscape .word-flashcard { padding-block: .9rem; }
@@ -508,6 +506,22 @@ button.study-audio-icon:hover { background: #e0d8ff; }
 .study-nav-link { min-width: 0; white-space: nowrap; }
 .study-nav-link span { max-width: 100%; }
 
-@media (orientation: landscape) and (max-width: 480px), (orientation: portrait) and (max-height: 480px) {
-  .review-deck.word-deck-landscape .review-deck-controls { flex-wrap: wrap; }
+/* Equal side columns center playback independently of the button groups. */
+.review-deck.word-deck-landscape { container-type: inline-size; }
+.review-deck-controls-full {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .4rem;
+  margin-top: .5rem;
+}
+.review-deck.word-deck-landscape .review-step-actions { justify-content: start; justify-self: start; margin: 0; }
+.review-step-actions > button { flex: none; white-space: nowrap; }
+.review-center-play { display: grid; place-items: center; }
+.review-deck-controls-full .review-grade-actions { justify-self: end; }
+@container (max-width: 500px) {
+  .review-step-actions { gap: .25rem; }
+  .review-deck.word-deck-landscape .review-step-actions > .review-step-button { min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding-inline: .3rem; }
+  .review-step-button > span { display: none; }
+  .review-deck-controls-full .review-grade-actions { gap: .25rem; }
+  .review-deck-controls-full .review-grade-actions button { padding-inline: .4rem; font-size: .75rem; }
 }
